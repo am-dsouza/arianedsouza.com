@@ -45,7 +45,7 @@ main{margin-left:250px;padding:44px clamp(16px,3vw,40px) 80px;max-width:1300px}
 }
 </style>
 <aside class="side">
-  <a class="name" href="#botanicals"><img class="logo" src="images/rhino-logo.png" alt="">Ariane D'Souza<small>botanical &amp; natural history art</small></a>
+  <a class="name" href="#fauna"><img class="logo" src="images/rhino-logo.png" alt="">Ariane D'Souza<small>botanical &amp; natural history art</small></a>
   <nav id="nav" aria-label="Sections"></nav>
   <div class="ig"><a href="https://instagram.com/drawingariane">@drawingariane</a></div>
 </aside>
@@ -90,19 +90,6 @@ main{margin-left:250px;padding:44px clamp(16px,3vw,40px) 80px;max-width:1300px}
 <script>
 {
 const series=[
- ["botanicals","Botanicals",[
-  ["virginia-weeds.jpg","Virginia Weeds in Spring","Watercolor"],
-  ["black-eyed-susans.jpg","Black-Eyed Susans",""],
-  ["crested-iris.jpg","Crested Iris","Graphite"],
-  ["hemlock-pinecone.jpg","Eastern Hemlock Pinecone","Graphite"],
-  ["ranunculus.jpg","Ranunculus","Graphite"],
-  ["aeonium.jpg","Aeonium","Watercolor"],
-  ["witchs-butter.jpg","Witch's Butter",""],
-  ["sassafras.jpg","Sassafras Leaf","Watercolor"],
-  ["pin-oak-leaf.jpg","Pin Oak Leaf","Watercolor"],
-  ["cherry-leaf.jpg","Cherry Leaf","Watercolor"],
-  ["chicory.jpg","Chicory","Watercolor, 2023"],
-  ["milkweed-bee.jpg","Milkweed and Bee","Pen and ink"]]],
  ["fauna","Fauna",[
   ["screech-owl.jpg","Eastern Screech Owl","Watercolor"],
   ["cecropia-moth.jpg","Cecropia Moth","Watercolor"],
@@ -118,6 +105,19 @@ const series=[
   ["grand-mormo.jpg","Grand Mormo","Ink, pointillism"],
   ["farm-cat.jpg","Farm Cat in a Pile of Hay","Pen and ink"],
   ["sleeping-cat.jpg","Sleeping Cat","Pen and ink"]]],
+ ["botanicals","Botanicals",[
+  ["virginia-weeds.jpg","Virginia Weeds in Spring","Watercolor"],
+  ["black-eyed-susans.jpg","Black-Eyed Susans",""],
+  ["crested-iris.jpg","Crested Iris","Graphite"],
+  ["hemlock-pinecone.jpg","Eastern Hemlock Pinecone","Graphite"],
+  ["ranunculus.jpg","Ranunculus","Graphite"],
+  ["aeonium.jpg","Aeonium","Watercolor"],
+  ["witchs-butter.jpg","Witch's Butter",""],
+  ["sassafras.jpg","Sassafras Leaf","Watercolor"],
+  ["pin-oak-leaf.jpg","Pin Oak Leaf","Watercolor"],
+  ["cherry-leaf.jpg","Cherry Leaf","Watercolor"],
+  ["chicory.jpg","Chicory","Watercolor, 2023"],
+  ["milkweed-bee.jpg","Milkweed and Bee","Pen and ink"]]],
  ["other","Other Work",[
   ["columbia-capsule.jpg","Columbia, Apollo 11 Command Module","Pen and ink"],
   ["origami-butterflies.jpg","Origami Butterflies","Graphite"],
@@ -140,7 +140,7 @@ const nav=document.getElementById('nav'),main=document.getElementById('main');
 nav.innerHTML=series.map(([id,t])=>`<a href="#${id}">${t}</a>`).join('')+'<span class="gap"></span>'+Object.entries(pages).map(([id,[t]])=>`<a href="#${id}">${t}</a>`).join('');
 let cur=[],ci=0;
 const render=()=>{
- let id=(location.hash||'#botanicals').slice(1);if(id==='animals'||id==='insects')id='fauna';
+ let id=(location.hash||'#fauna').slice(1);if(id==='animals'||id==='insects')id='fauna';
  nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const s=series.find(x=>x[0]===id);
  if(s){cur=s[2];main.innerHTML=`<section class="view"><h2 style="position:absolute;left:-9999px">${s[1]}</h2><div class="stack">${s[2].map((w,i)=>`<figure><button data-i="${i}" aria-label="Enlarge ${esc(w[1])}"><img loading="${i<6?'eager':'lazy'}" src="images/${esc(w[0])}" alt="${esc(w[1])}${w[2]?', '+esc(w[2]):''}"><figcaption>${esc(w[1])}</figcaption></button></figure>`).join('')}</div></section>`;}

@@ -39,30 +39,23 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </div></header>
 
 <style>
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:end}
-.hero h1{font-size:clamp(40px,6vw,64px)}
-.hero p{color:var(--mute);max-width:34ch;font-size:17px;margin:18px 0 0}
-.hero .plate{aspect-ratio:4/3}
-@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.plate{position:relative;background:var(--plate);overflow:hidden;display:grid;place-items:center}
-.plate img{width:100%;height:100%;object-fit:contain;display:block;padding:6%}
-.plate .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;font:italic 500 22px/1.2 "Cormorant Garamond",serif;color:var(--mute)}
-.plate img:not([data-missing])+.ph{display:none}
+.hero{position:relative;padding:0}
+.hero img{display:block;width:100%;height:clamp(320px,62vh,640px);object-fit:cover;object-position:center 35%}
+.hero .cap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.hero p{color:var(--mute);margin:0;max-width:44ch;font-size:17px}
 </style>
-<section class="band hero"><div class="wrap">
-  <div>
-    <h1>Botanical &amp; natural history art</h1>
-    <p>Drawings and paintings of plants, insects and animals in graphite, ink and watercolor. Fairfax, Virginia.</p>
-  </div>
-  <figure class="plate" style="margin:0"><img src="images/cecropia-moth.jpg" alt="Cecropia Moth, watercolor" onerror="this.dataset.missing=1;this.style.visibility='hidden'"><span class="ph">Cecropia Moth</span></figure>
-</div></section>
+<section class="hero">
+  <img src="images/virginia-weeds.jpg" alt="Virginia Weeds in Spring, watercolor">
+  <div class="cap"><h1>Botanical &amp; natural history art</h1><p>Drawings and paintings of plants, insects and animals in graphite, ink and watercolor. Fairfax, Virginia.</p></div>
+</section>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(20px,3vw,36px)}
-.grid button{all:unset;cursor:pointer;display:block}
-.grid .plate{aspect-ratio:1;transition:transform .3s}
-.grid button:hover .plate{transform:translateY(-3px)}
-.label{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ink);margin-top:10px;padding-top:6px;font-size:14px}
+.grid{columns:3 300px;column-gap:clamp(20px,3vw,40px)}
+.grid button{all:unset;cursor:zoom-in;display:block;break-inside:avoid;margin-bottom:clamp(24px,3vw,40px);width:100%}
+.grid img{width:100%;height:auto;display:block;transition:opacity .25s}
+.grid button:hover img{opacity:.88}
+.label{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px}
 .label b{font:600 18px/1.25 "Cormorant Garamond",serif}.label span{color:var(--mute);text-align:right}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px}
 .sec-h h2{font-size:clamp(32px,4vw,44px)}
@@ -148,28 +141,36 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
 <script>
 {
 const works=[
+ ["screech-owl.jpg","Eastern Screech Owl","Watercolor"],
  ["cecropia-moth.jpg","Cecropia Moth","Watercolor"],
- ["luna-moth.jpg","Luna Moth","2021"],
- ["tiger-swallowtail.jpg","Eastern Tiger Swallowtail",""],
- ["hercules-beetle.jpg","Eastern Hercules Beetle",""],
+ ["virginia-weeds.jpg","Virginia Weeds in Spring","Watercolor"],
+ ["crested-iris.jpg","Crested Iris","Graphite"],
+ ["luna-moth.jpg","Luna Moth",""],
+ ["sleeping-cat.jpg","Sleeping Cat","Pen and ink"],
+ ["aeonium.jpg","Aeonium","Watercolor"],
+ ["zebra-shark.jpg","Zebra Shark","Watercolor"],
  ["squirrels.jpg","Squirrels","Graphite"],
+ ["pin-oak-leaf.jpg","Pin Oak Leaf","Watercolor"],
+ ["tiger-swallowtail.jpg","Eastern Tiger Swallowtail",""],
+ ["farm-cat.jpg","Farm Cat in a Pile of Hay","Pen and ink"],
+ ["camellia.jpg","Camellia","Watercolor"],
  ["grackle.jpg","Grackle","Pen and ink"],
- ["grand-mormo.jpg","Grand Mormo","Ink, pointillism"],
- ["iris.jpg","Iris",""],
+ ["origami-butterflies.jpg","Origami Butterflies","Graphite"],
  ["cherry-leaf.jpg","Cherry Leaf","Watercolor"],
- ["pin-oak-leaf.jpg","Pin Oak Leaf",""],
+ ["hercules-beetle.jpg","Eastern Hercules Beetle",""],
+ ["iris.jpg","Iris","Watercolor"],
+ ["image-not-found.jpg","Image Not Found","Colored pencil"],
+ ["grand-mormo.jpg","Grand Mormo","Ink, pointillism"],
  ["black-oxford-apple.jpg","Black Oxford Apple",""],
- ["heirloom-tomato.jpg","Heirloom Tomato",""],
- ["persimmon.jpg","Persimmon","Watercolor and ink, 2021"],
- ["camellia.jpg","Camellia",""],
- ["chicory.jpg","Chicory","Watercolor, 2023"],
  ["rudbeckia.jpg","Rudbeckia",""],
  ["milkweed-bee.jpg","Milkweed and Bee","Pen and ink"],
+ ["chicory.jpg","Chicory","Watercolor, 2023"],
+ ["heirloom-tomato.jpg","Heirloom Tomato","Watercolor"],
+ ["persimmon.jpg","Persimmon","Watercolor and ink, 2021"],
  ["young-lydia.jpg","Young Lydia","Graphite"]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const miss="this.dataset.missing=1;this.style.visibility='hidden'";
-document.getElementById('grid').innerHTML=works.map((w,i)=>`<button data-i="${i}" aria-label="View ${esc(w[1])}"><div class="plate"><img loading="lazy" src="images/${esc(w[0])}" alt="${esc(w[1])}${w[2]?', '+esc(w[2]):''}" onerror="${miss}"><span class="ph">${esc(w[1])}</span></div><div class="label"><b>${esc(w[1])}</b><span>${esc(w[2])}</span></div></button>`).join('');
+document.getElementById('grid').innerHTML=works.map((w,i)=>`<button data-i="${i}" aria-label="View ${esc(w[1])}"><img loading="lazy" src="images/${esc(w[0])}" alt="${esc(w[1])}${w[2]?', '+esc(w[2]):''}"><div class="label"><b>${esc(w[1])}</b><span>${esc(w[2])}</span></div></button>`).join('');
 
 const ex=[
  ["2026",[["Naturally (solo)","Braddock District Supervisor's Office and Kings Park Library, Fairfax, VA · placed by ArtsFairfax"],["47th Annual Juried Exhibition, Virginia Watercolor Society","Virginia Museum of Fine Arts, Richmond, VA"],["Seeing Nature, Biennial Botanical Illustration Exhibition","Lewis Ginter Botanical Garden, Richmond, VA"],["PIGEONS! An Art Show About Pigeons","Flux Projects, Atlanta, GA"],["Rokeby Farm Festival","Oak Spring Garden Foundation, Upperville, VA"],["Garden Dreams","Green Spring Gardens, Alexandria, VA"],["Fall Virtual Show — Honorable Mention","Springfield Art Guild"],["WallMountables","DC Arts Center, Washington, DC"],["May Open and August Open","The Art League, Alexandria, VA"]]],

@@ -100,17 +100,16 @@ const series=[
   ["cherry-leaf.jpg","Cherry Leaf","Watercolor"],
   ["chicory.jpg","Chicory","Watercolor, 2023"],
   ["milkweed-bee.jpg","Milkweed and Bee","Pen and ink"]]],
- ["insects","Moths &amp; Insects",[
-  ["cecropia-moth.jpg","Cecropia Moth","Watercolor"],
-  ["peppered-moth.jpg","Peppered Moth (melanic form)",""],
-  ["tiger-swallowtail.jpg","Eastern Tiger Swallowtail",""],
-  ["grand-mormo.jpg","Grand Mormo","Ink, pointillism"]]],
- ["animals","Animals",[
+ ["fauna","Fauna",[
   ["screech-owl.jpg","Eastern Screech Owl","Watercolor"],
+  ["cecropia-moth.jpg","Cecropia Moth","Watercolor"],
   ["great-egret.jpg","Great Egret",""],
-  ["zebra-shark.jpg","Zebra Shark","Watercolor"],
+  ["peppered-moth.jpg","Peppered Moth (melanic form)",""],
   ["squirrels.jpg","Squirrels","Graphite"],
+  ["tiger-swallowtail.jpg","Eastern Tiger Swallowtail",""],
+  ["zebra-shark.jpg","Zebra Shark","Watercolor"],
   ["grackle.jpg","Grackle","Pen and ink"],
+  ["grand-mormo.jpg","Grand Mormo","Ink, pointillism"],
   ["farm-cat.jpg","Farm Cat in a Pile of Hay","Pen and ink"],
   ["sleeping-cat.jpg","Sleeping Cat","Pen and ink"]]],
  ["other","Other Work",[
@@ -134,7 +133,7 @@ const nav=document.getElementById('nav'),main=document.getElementById('main');
 nav.innerHTML=series.map(([id,t])=>`<a href="#${id}">${t}</a>`).join('')+'<span class="gap"></span>'+Object.entries(pages).map(([id,[t]])=>`<a href="#${id}">${t}</a>`).join('');
 let cur=[],ci=0;
 const render=()=>{
- const id=(location.hash||'#botanicals').slice(1);
+ let id=(location.hash||'#botanicals').slice(1);if(id==='animals'||id==='insects')id='fauna';
  nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const s=series.find(x=>x[0]===id);
  if(s){cur=s[2];main.innerHTML=`<section class="view"><h2 style="position:absolute;left:-9999px">${s[1]}</h2><div class="stack">${s[2].map((w,i)=>`<figure><button data-i="${i}" aria-label="Enlarge ${esc(w[1])}"><img loading="${i<6?'eager':'lazy'}" src="images/${esc(w[0])}" alt="${esc(w[1])}${w[2]?', '+esc(w[2]):''}"><figcaption>${esc(w[1])}</figcaption></button></figure>`).join('')}</div></section>`;}

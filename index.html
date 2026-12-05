@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ariane D'Souza</title>
 <meta name="description" content="Ariane D'Souza — botanical and natural history artist and illustrator in Fairfax, Virginia. Graphite, ink and watercolor.">
+<meta property="og:title" content="Ariane D'Souza — botanical & natural history art">
+<meta property="og:description" content="Drawings and paintings of animals, plants and insects in ink, graphite and watercolor. Fairfax, Virginia.">
+<meta property="og:image" content="https://arianedsouza.com/images/share.jpg">
+<meta property="og:url" content="https://arianedsouza.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500&display=swap">
@@ -69,6 +75,9 @@ main{margin-left:250px;padding:44px clamp(16px,3vw,40px) 80px;max-width:1300px}
 .prose h3{font-size:24px;margin:36px 0 6px;color:var(--moss)}
 .prose li span{display:block;color:var(--mute);font-size:14px}
 .contact a{font-size:20px}
+.cvh{color:var(--mute);font-size:15px!important}
+.pr{font:500 14px "Work Sans",sans-serif;border:1px solid var(--line);background:none;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer;margin:4px 0 8px}
+@media print{.side,.pr,.lb{display:none!important}main{margin:0;padding:0}.prose li{break-inside:avoid}}
 </style>
 
 <style>
@@ -125,23 +134,27 @@ const series=[
   ["image-not-found.jpg","Image Not Found","Colored pencil"],
   ["young-lydia.jpg","Young Lydia","Graphite"]]]
 ];
-const ex=[
- ["2026",[["Naturally (solo)","Braddock District Supervisor's Office and Kings Park Library, Fairfax, VA · placed by ArtsFairfax"],["47th Annual Juried Exhibition, Virginia Watercolor Society","Virginia Museum of Fine Arts, Richmond, VA"],["Seeing Nature, Biennial Botanical Illustration Exhibition","Lewis Ginter Botanical Garden, Richmond, VA"],["PIGEONS! An Art Show About Pigeons","Flux Projects, Atlanta, GA"],["Rokeby Farm Festival","Oak Spring Garden Foundation, Upperville, VA"],["Garden Dreams","Green Spring Gardens, Alexandria, VA"],["Fall Virtual Show — Honorable Mention","Springfield Art Guild"],["WallMountables","DC Arts Center, Washington, DC"],["May Open and August Open","The Art League, Alexandria, VA"]]],
- ["2025",[["CATS: An Art Show","Cloud City, Brooklyn, NY"],["Botanica","Brookside Gardens, Wheaton, MD"],["10x10 Invitational","Pyramid Atlantic, Hyattsville, MD"],["Monochrome","The Art League, Alexandria, VA"]]],
- ["2023",[["The Spirit in Bloom","Washington National Cathedral, Washington, DC"],["Botanica","Brookside Gardens, Wheaton, MD"],["Heirloom Apples and Companion Plants","Green Spring Gardens, Alexandria, VA"]]],
- ["Public art",[["Juneteenth / Norfolk250 Banner Flag, 2026","City of Norfolk and Norfolk Arts, Norfolk, VA"],["Tree Frog (photograph), 2024","City of Sunrise collection, Sunrise, FL"]]]
+const cv=[
+ ["Solo Exhibition",[["2026 — Naturally","Braddock District Supervisor's Office and Kings Park Library, Fairfax, VA. Placed by ArtsFairfax."]]],
+ ["Public Art & Collections",[["2026 — Juneteenth / Norfolk250 Banner Flag (selected illustration)","City of Norfolk and Norfolk Arts, Norfolk, VA"],["2024 — Tree Frog (photograph)","City of Sunrise collection, Sunrise, FL"]]],
+ ["Selected Group Exhibitions — 2026",[["47th Annual Juried Exhibition, Virginia Watercolor Society","Virginia Museum of Fine Arts, Richmond, VA (juror: Christopher Oliver; awards juror: Mary Whyte)"],["Seeing Nature, Biennial Botanical Illustration Exhibition","Lewis Ginter Botanical Garden, Richmond, VA"],["PIGEONS! An Art Show About Pigeons","Flux Projects, Atlanta, GA"],["Rokeby Farm Festival","Oak Spring Garden Foundation, Upperville, VA"],["Garden Dreams","Green Spring Gardens, Alexandria, VA (juror: Pattee Hipschen)"],["Fall Virtual Show — Honorable Mention","Springfield Art Guild, online (juror: Carolyn Marshall Wright)"],["WallMountables","DC Arts Center, Washington, DC"],["May Open and August Open","The Art League, Alexandria, VA (jurors: Jowita Wyszomirska and Milan Warner)"],["Alcove Show","Del Ray Artisans, Alexandria, VA"]]],
+ ["Selected Group Exhibitions — 2025",[["CATS: An Art Show","Cloud City, Brooklyn, NY"],["Botanica","Brookside Gardens, Wheaton, MD"],["Garden Dreams","Green Spring Gardens, Alexandria, VA"],["10x10 Invitational","Pyramid Atlantic, Hyattsville, MD"],["Monochrome","The Art League, Alexandria, VA (juror: Chico Hayasaki)"],["Synchronous, Me-WOW and Visual Humor","Del Ray Artisans, Alexandria, VA"]]],
+ ["Selected Group Exhibitions — 2023",[["The Spirit in Bloom","Washington National Cathedral, Washington, DC"],["Botanica","Brookside Gardens, Wheaton, MD"],["Heirloom Apples and Companion Plants","Green Spring Gardens, Alexandria, VA"],["Virginia Native Plants and Pollinators","Montclair Library, Dumfries, VA"],["Fun with One","Del Ray Artisans, Alexandria, VA"]]],
+ ["Board Service",[["Vice President, Programs","Botanical Art Society of the National Capital Region (BASNCR)"],["Board Member","Springfield Art Guild, Springfield, VA"]]],
+ ["Memberships",[["American Society of Botanical Artists (ASBA) · Virginia Watercolor Society · The Art League · Del Ray Artisans · Pyramid Atlantic · DC Arts Center",""]]]
 ];
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pages={
  about:["About",`<div class="prose"><img class="me" src="images/ariane-drawing.jpg" alt="Ariane D'Souza drawing a butterfly in pen and ink at her worktable"><p>Ariane D'Souza is a Northern Virginia artist working in ink, graphite, and watercolor. Her work focuses on botanical and natural subjects — plants, insects, and the closely observed world of things that grow in margins and edges.</p><p>Her drawings and watercolors have been shown at the Virginia Museum of Fine Arts, Lewis Ginter Botanical Garden, Brookside Gardens, Washington National Cathedral, and the DC Arts Center. In 2026 she had her first solo exhibition, <i>Naturally</i>, placed by ArtsFairfax.</p><h3>Affiliations</h3><ul><li>Vice President, Programs — Botanical Art Society of the National Capital Region</li><li>Board Member — Springfield Art Guild</li><li>American Society of Botanical Artists</li><li>Virginia Watercolor Society · The Art League · Del Ray Artisans · Pyramid Atlantic · DC Arts Center</li></ul></div>`],
- exhibitions:["Exhibitions",`<div class="prose">${ex.map(([y,l])=>`<h3>${esc(y)}</h3><ul>${l.map(([t,p])=>`<li>${esc(t)}<span>${esc(p)}</span></li>`).join('')}</ul>`).join('')}</div>`],
+ cv:["CV",`<div class="prose"><p class="cvh">Ariane D'Souza · Lives and works in Fairfax, VA<br>arianedsouza.com · arianedsouza@gmail.com · @drawingariane</p><button class="pr" id="pr">Print or save as PDF</button>${cv.map(([y,l])=>`<h3>${esc(y)}</h3><ul>${l.map(([x,p])=>`<li>${esc(x)}${p?`<span>${esc(p)}</span>`:''}</li>`).join('')}</ul>`).join('')}</div>`],
  contact:["Contact",`<div class="prose contact"><p>For commissions, illustration projects and inquiries:</p><p><a href="mailto:arianedsouza@gmail.com">arianedsouza@gmail.com</a></p><p><a href="https://www.instagram.com/drawingariane/">Instagram @drawingariane</a></p></div>`]
 };
 const nav=document.getElementById('nav'),main=document.getElementById('main');
 nav.innerHTML=series.map(([id,t])=>`<a href="#${id}">${t}</a>`).join('')+'<span class="gap"></span>'+Object.entries(pages).map(([id,[t]])=>`<a href="#${id}">${t}</a>`).join('');
 let cur=[],ci=0;
 const render=()=>{
- let id=(location.hash||'#fauna').slice(1);if(id==='animals'||id==='insects')id='fauna';
+ let id=(location.hash||'#fauna').slice(1);if(id==='animals'||id==='insects')id='fauna';if(id==='exhibitions')id='cv';
  nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const s=series.find(x=>x[0]===id);
  if(s){cur=s[2];main.innerHTML=`<section class="view"><h2 style="position:absolute;left:-9999px">${s[1]}</h2><div class="stack">${s[2].map((w,i)=>`<figure><button data-i="${i}" aria-label="Enlarge ${esc(w[1])}"><img loading="${i<6?'eager':'lazy'}" src="images/${esc(w[0])}" alt="${esc(w[1])}${w[2]?', '+esc(w[2]):''}"><figcaption>${esc(w[1])}</figcaption></button></figure>`).join('')}</div></section>`;}
@@ -149,6 +162,7 @@ const render=()=>{
  scrollTo(0,0);
 };
 addEventListener('hashchange',render);render();
+main.addEventListener('click',e=>{if(e.target.id==='pr')print();});
 document.getElementById('yr');
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let last=null;
 const show=i=>{ci=(i+cur.length)%cur.length;const w=cur[ci];lbi.src='images/'+w[0];lbi.alt=w[1];document.getElementById('lbt').textContent=w[1];document.getElementById('lbm').textContent=w[2];};

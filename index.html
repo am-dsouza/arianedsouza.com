@@ -33,7 +33,7 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--mos
 .side nav a[aria-current]{color:var(--moss);font-style:italic}
 .side nav .gap{height:22px}
 .side .ig{margin-top:28px;font-size:13px;color:var(--mute)}
-main{margin-left:250px;padding:44px clamp(20px,4vw,64px) 80px;max-width:1150px}
+main{margin-left:250px;padding:44px clamp(16px,3vw,40px) 80px;max-width:1300px}
 @media(max-width:760px){
  .side{position:static;width:auto;padding:24px 20px 8px;border-bottom:1px solid var(--line)}
  .side nav{margin-top:14px;flex-direction:row;flex-wrap:wrap;gap:0 18px}
@@ -51,12 +51,14 @@ main{margin-left:250px;padding:44px clamp(20px,4vw,64px) 80px;max-width:1150px}
 
 <style>
 .view h2{font-size:clamp(28px,3vw,36px);margin-bottom:28px}
-.stack{display:flex;flex-direction:column;gap:clamp(40px,6vw,80px)}
-.stack figure{margin:0}
-.stack button{all:unset;cursor:zoom-in;display:block}
-.stack img{display:block;max-width:100%;max-height:86vh;width:auto;height:auto}
-.stack figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
-.stack figcaption b{font:600 18px "Cormorant Garamond",serif;color:var(--ink);margin-right:8px}
+.stack{columns:3 240px;column-gap:10px}
+.stack figure{margin:0 0 10px;break-inside:avoid}
+.stack button{all:unset;cursor:zoom-in;display:block;position:relative}
+.stack img{display:block;width:100%;height:auto;transition:opacity .2s}
+.stack button:hover img{opacity:.85}
+.stack figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font:600 17px "Cormorant Garamond",serif;opacity:0;transition:opacity .2s}
+.stack button:hover figcaption,.stack button:focus-visible figcaption{opacity:1}
+@media(max-width:760px){.stack{columns:2 140px;column-gap:6px}.stack figure{margin-bottom:6px}}
 .prose p{max-width:62ch;margin:0 0 16px;font-size:17px}
 .prose ul{list-style:none;padding:0;margin:8px 0 0;max-width:62ch}
 .prose li{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -132,7 +134,7 @@ const render=()=>{
  const id=(location.hash||'#botanicals').slice(1);
  nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const s=series.find(x=>x[0]===id);
- if(s){cur=s[2];main.innerHTML=`<section class="view"><h2 style="position:absolute;left:-9999px">${s[1]}</h2><div class="stack">${s[2].map((w,i)=>`<figure><button data-i="${i}" aria-label="Enlarge ${esc(w[1])}"><img loading="${i<2?'eager':'lazy'}" src="images/${esc(w[0])}" alt="${esc(w[1])}${w[2]?', '+esc(w[2]):''}"></button><figcaption><b>${esc(w[1])}</b>${esc(w[2])}</figcaption></figure>`).join('')}</div></section>`;}
+ if(s){cur=s[2];main.innerHTML=`<section class="view"><h2 style="position:absolute;left:-9999px">${s[1]}</h2><div class="stack">${s[2].map((w,i)=>`<figure><button data-i="${i}" aria-label="Enlarge ${esc(w[1])}"><img loading="${i<6?'eager':'lazy'}" src="images/${esc(w[0])}" alt="${esc(w[1])}${w[2]?', '+esc(w[2]):''}"><figcaption>${esc(w[1])}</figcaption></button></figure>`).join('')}</div></section>`;}
  else{const p=pages[id]||pages.about;main.innerHTML=`<section class="view"><h2>${p[0]}</h2>${p[1]}</section>`;}
  scrollTo(0,0);
 };

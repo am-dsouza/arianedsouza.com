@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arianedsouza.com/sitemap.xml

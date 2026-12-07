@@ -51,7 +51,7 @@ main{margin-left:250px;padding:44px clamp(16px,3vw,40px) 80px;max-width:1300px}
 }
 </style>
 <aside class="side">
-  <a class="name" href="#fauna"><img class="logo" src="images/rhino-logo.png" alt="">Ariane D'Souza<small>botanical &amp; natural history art</small></a>
+  <a class="name" href="#fauna"><img class="logo" src="images/rhino-logo.png" width="480" height="287" alt="">Ariane D'Souza<small>botanical &amp; natural history art</small></a>
   <nav id="nav" aria-label="Sections"></nav>
   <div class="ig"><a href="https://www.instagram.com/drawingariane/">@drawingariane</a></div>
 </aside>
@@ -62,8 +62,8 @@ main{margin-left:250px;padding:44px clamp(16px,3vw,40px) 80px;max-width:1300px}
 .view h2{font-size:clamp(28px,3vw,36px);margin-bottom:28px}
 .stack{columns:3 240px;column-gap:10px}
 .stack figure{margin:0 0 10px;break-inside:avoid}
-.stack button{all:unset;cursor:zoom-in;display:block;position:relative}
-.stack img{display:block;width:100%;height:auto;transition:opacity .2s}
+.stack button{all:unset;cursor:zoom-in;display:block;width:100%;position:relative}
+.stack img{display:block;width:100%;height:auto;background:#f2f3ef;transition:opacity .2s}
 .stack button:hover img{opacity:.85}
 .stack figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font:600 17px "Cormorant Garamond",serif;opacity:0;transition:opacity .2s}
 .stack button:hover figcaption,.stack button:focus-visible figcaption{opacity:1}
@@ -101,39 +101,39 @@ main{margin-left:250px;padding:44px clamp(16px,3vw,40px) 80px;max-width:1300px}
 {
 const series=[
  ["fauna","Fauna",[
-  ["screech-owl.jpg","Eastern Screech Owl","Watercolor"],
-  ["cecropia-moth.jpg","Cecropia Moth","Watercolor"],
-  ["great-egret.jpg","Great Egret","Acrylic on panel"],
-  ["rhinoceros.jpg","Rhinoceros","Graphite"],
-  ["peppered-moth.jpg","Peppered Moth (carbonaria)","Gouache"],
-  ["squirrels.jpg","Squirrels","Graphite"],
-  ["little-possum.jpg","Little Possum","Watercolor"],
-  ["tiger-swallowtail.jpg","Eastern Tiger Swallowtail","Watercolor"],
-  ["zebra-shark.jpg","Zebra Shark","Watercolor"],
-  ["nautilus.jpg","Chambered Nautilus","Pen and ink"],
-  ["grackle.jpg","Grackle","Pen and ink"],
-  ["grand-mormo.jpg","Grand Mormo","Ink, pointillism"],
-  ["farm-cat.jpg","Farm Cat in a Pile of Hay","Pen and ink"],
-  ["sleeping-cat.jpg","Sleeping Cat","Pen and ink"]]],
+  ["screech-owl.jpg","Eastern Screech Owl","Watercolor",1249,1800],
+  ["cecropia-moth.jpg","Cecropia Moth","Watercolor",1800,967],
+  ["great-egret.jpg","Great Egret","Acrylic on panel",1788,1800],
+  ["rhinoceros.jpg","Rhinoceros","Graphite",1800,1554],
+  ["peppered-moth.jpg","Peppered Moth (carbonaria)","Gouache",1800,1266],
+  ["squirrels.jpg","Squirrels","Graphite",1798,1800],
+  ["little-possum.jpg","Little Possum","Watercolor",1800,1782],
+  ["tiger-swallowtail.jpg","Eastern Tiger Swallowtail","Watercolor",1800,1529],
+  ["zebra-shark.jpg","Zebra Shark","Watercolor",1350,1800],
+  ["nautilus.jpg","Chambered Nautilus","Pen and ink",1563,1800],
+  ["grackle.jpg","Grackle","Pen and ink",900,1305],
+  ["grand-mormo.jpg","Grand Mormo","Ink, pointillism",1576,1600],
+  ["farm-cat.jpg","Farm Cat in a Pile of Hay","Pen and ink",1351,1328],
+  ["sleeping-cat.jpg","Sleeping Cat","Pen and ink",1800,1266]]],
  ["botanicals","Botanicals",[
-  ["virginia-weeds.jpg","Virginia Weeds in Spring","Watercolor"],
-  ["black-eyed-susans.jpg","Black-Eyed Susans","Pen and ink with watercolor"],
-  ["crested-iris.jpg","Crested Iris","Graphite"],
-  ["hemlock-pinecone.jpg","Eastern Hemlock Pinecone","Graphite"],
-  ["ranunculus.jpg","Ranunculus","Graphite"],
-  ["aeonium.jpg","Aeonium","Watercolor"],
-  ["witchs-butter.jpg","Witch's Butter","Watercolor"],
-  ["sassafras.jpg","Sassafras Leaf","Watercolor"],
-  ["little-pumpkin.jpg","Little Pumpkin","Colored pencil"],
-  ["pin-oak-leaf.jpg","Pin Oak Leaf","Watercolor"],
-  ["cherry-leaf.jpg","Cherry Leaf","Watercolor"],
-  ["chicory.jpg","Chicory","Watercolor, 2023"],
-  ["milkweed-bee.jpg","Milkweed and Bee","Pen and ink"]]],
+  ["virginia-weeds.jpg","Virginia Weeds in Spring","Watercolor",1800,1085],
+  ["black-eyed-susans.jpg","Black-Eyed Susans","Pen and ink with watercolor",1286,1800],
+  ["crested-iris.jpg","Crested Iris","Graphite",1278,1800],
+  ["hemlock-pinecone.jpg","Eastern Hemlock Pinecone","Graphite",1076,1353],
+  ["ranunculus.jpg","Ranunculus","Graphite",1568,1800],
+  ["aeonium.jpg","Aeonium","Watercolor",1800,1729],
+  ["witchs-butter.jpg","Witch's Butter","Watercolor",1800,1231],
+  ["sassafras.jpg","Sassafras Leaf","Watercolor",1463,1800],
+  ["little-pumpkin.jpg","Little Pumpkin","Colored pencil",1390,1361],
+  ["pin-oak-leaf.jpg","Pin Oak Leaf","Watercolor",1370,1800],
+  ["cherry-leaf.jpg","Cherry Leaf","Watercolor",1099,1800],
+  ["chicory.jpg","Chicory","Watercolor, 2023",1600,1174],
+  ["milkweed-bee.jpg","Milkweed and Bee","Pen and ink",1390,1600]]],
  ["other","Other Work",[
-  ["columbia-capsule.jpg","Columbia, Apollo 11 Command Module","Pen and ink"],
-  ["origami-butterflies.jpg","Origami Butterflies","Graphite"],
-  ["image-not-found.jpg","Image Not Found","Colored pencil"],
-  ["young-lydia.jpg","Young Lydia","Graphite"]]]
+  ["columbia-capsule.jpg","Columbia, Apollo 11 Command Module","Pen and ink",1800,1275],
+  ["origami-butterflies.jpg","Origami Butterflies","Graphite",1800,1082],
+  ["image-not-found.jpg","Image Not Found","Colored pencil",1487,1800],
+  ["young-lydia.jpg","Young Lydia","Graphite",1600,1600]]]
 ];
 const cv=[
  ["Solo Exhibition",[["2026 — Naturally","Braddock District Supervisor's Office and Kings Park Library, Fairfax, VA. Placed by ArtsFairfax."]]],
@@ -147,7 +147,7 @@ const cv=[
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pages={
- about:["About",`<div class="prose"><img class="me" src="images/ariane-drawing.jpg" alt="Ariane D'Souza drawing a butterfly in pen and ink at her worktable"><p>Ariane D'Souza is a Northern Virginia artist working in ink, graphite, and watercolor. Her work focuses on botanical and natural subjects — plants, insects, and the closely observed world of things that grow in margins and edges.</p><p>Her drawings and watercolors have been shown at the Virginia Museum of Fine Arts, Lewis Ginter Botanical Garden, Brookside Gardens, Washington National Cathedral, and the DC Arts Center. In 2026 she had her first solo exhibition, <i>Naturally</i>, placed by ArtsFairfax.</p><h3>Affiliations</h3><ul><li>Vice President, Programs — Botanical Art Society of the National Capital Region</li><li>Board Member — Springfield Art Guild</li><li>American Society of Botanical Artists</li><li>Virginia Watercolor Society · The Art League · Del Ray Artisans · Pyramid Atlantic · DC Arts Center</li></ul></div>`],
+ about:["About",`<div class="prose"><img class="me" src="images/ariane-drawing.jpg" width="960" height="992" alt="Ariane D'Souza drawing a butterfly in pen and ink at her worktable"><p>Ariane D'Souza is a Northern Virginia artist working in ink, graphite, and watercolor. Her work focuses on botanical and natural subjects — plants, insects, and the closely observed world of things that grow in margins and edges.</p><p>Her drawings and watercolors have been shown at the Virginia Museum of Fine Arts, Lewis Ginter Botanical Garden, Brookside Gardens, Washington National Cathedral, and the DC Arts Center. In 2026 she had her first solo exhibition, <i>Naturally</i>, placed by ArtsFairfax.</p><h3>Affiliations</h3><ul><li>Vice President, Programs — Botanical Art Society of the National Capital Region</li><li>Board Member — Springfield Art Guild</li><li>American Society of Botanical Artists</li><li>Virginia Watercolor Society · The Art League · Del Ray Artisans · Pyramid Atlantic · DC Arts Center</li></ul></div>`],
  cv:["CV",`<div class="prose"><p class="cvh">Ariane D'Souza · Lives and works in Fairfax, VA<br>arianedsouza.com · arianedsouza@gmail.com · @drawingariane</p><a class="pr" href="Ariane_DSouza_CV.pdf">Download CV (PDF)</a>${cv.map(([y,l])=>`<h3>${esc(y)}</h3><ul>${l.map(([x,p])=>`<li>${esc(x)}${p?`<span>${esc(p)}</span>`:''}</li>`).join('')}</ul>`).join('')}</div>`],
  contact:["Contact",`<div class="prose contact"><p>For commissions, illustration projects and inquiries:</p><p><a href="mailto:arianedsouza@gmail.com">arianedsouza@gmail.com</a></p><p><a href="https://www.instagram.com/drawingariane/">Instagram @drawingariane</a></p></div>`]
 };
@@ -158,14 +158,14 @@ const render=()=>{
  let id=(location.hash||'#fauna').slice(1);if(id==='animals'||id==='insects')id='fauna';if(id==='exhibitions')id='cv';
  nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const s=series.find(x=>x[0]===id);
- if(s){cur=s[2];main.innerHTML=`<section class="view"><h2 style="position:absolute;left:-9999px">${s[1]}</h2><div class="stack">${s[2].map((w,i)=>`<figure><button data-i="${i}" aria-label="Enlarge ${esc(w[1])}"><img loading="${i<6?'eager':'lazy'}" src="images/${esc(w[0])}" alt="${esc(w[1])}${w[2]?', '+esc(w[2]):''}"><figcaption>${esc(w[1])}</figcaption></button></figure>`).join('')}</div></section>`;}
+ if(s){cur=s[2];main.innerHTML=`<section class="view"><h2 style="position:absolute;left:-9999px">${s[1]}</h2><div class="stack">${s[2].map((w,i)=>`<figure><button data-i="${i}" aria-label="Enlarge ${esc(w[1])}"><img loading="${i<4?'eager':'lazy'}" decoding="async" width="${w[3]}" height="${w[4]}" src="images/sm/${esc(w[0])}" srcset="images/sm/${esc(w[0])} 800w, images/${esc(w[0])} ${w[3]}w" sizes="(max-width:760px) 50vw, 350px" alt="${esc(w[1])}${w[2]?', '+esc(w[2]):''}"><figcaption>${esc(w[1])}</figcaption></button></figure>`).join('')}</div></section>`;}
  else{const p=pages[id]||pages.about;main.innerHTML=`<section class="view"><h2>${p[0]}</h2>${p[1]}</section>`;}
  scrollTo(0,0);
 };
 addEventListener('hashchange',render);render();
 document.getElementById('yr');
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let last=null;
-const show=i=>{ci=(i+cur.length)%cur.length;const w=cur[ci];lbi.src='images/'+w[0];lbi.alt=w[1];document.getElementById('lbt').textContent=w[1];document.getElementById('lbm').textContent=w[2];};
+const show=i=>{ci=(i+cur.length)%cur.length;const w=cur[ci];lbi.removeAttribute('src');lbi.src='images/'+w[0];lbi.alt=w[1];document.getElementById('lbt').textContent=w[1];document.getElementById('lbm').textContent=w[2];};
 const close=()=>{lb.classList.remove('on');last&&last.focus();};
 main.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){last=b;show(+b.dataset.i);lb.classList.add('on');document.getElementById('lbx').focus();}});
 document.getElementById('lbx').onclick=close;
